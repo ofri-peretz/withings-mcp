@@ -8,15 +8,15 @@ between you and Withings.
 
 ## Guarantees
 
-| Guarantee                       | What it means                                                                                                            |
-| ------------------------------- | ------------------------------------------------------------------------------------------------------------------------ |
-| **No analytics or telemetry**   | No tracking scripts, no usage events, no error-reporting service.                                                        |
-| **No logs**                     | The server writes nothing to disk or to stderr. Its stdout carries only the MCP protocol.                                |
-| **No saved health data**        | Your measurements pass from Withings to your MCP client in memory and are never written to disk.                         |
-| **One file, on your machine**   | The only file written is your OAuth token at `~/.config/withings-mcp/tokens.json`, mode `600`. Delete it to sign out.    |
-| **Two hosts only**              | It talks to `account.withings.com` (sign-in) and `wbsapi.withings.net` (data). Nothing else.                             |
-| **Read-only**                   | Every tool only reads. Nothing in your Withings account is changed.                                                      |
-| **Two runtime dependencies**    | `@modelcontextprotocol/sdk` and `zod`. Installs with `npm ci --ignore-scripts`.                                          |
+| Guarantee                     | What it means                                                                                                         |
+| ----------------------------- | --------------------------------------------------------------------------------------------------------------------- |
+| **No analytics or telemetry** | No tracking scripts, no usage events, no error-reporting service.                                                     |
+| **No logs**                   | The server writes nothing to disk or to stderr. Its stdout carries only the MCP protocol.                             |
+| **No saved health data**      | Your measurements pass from Withings to your MCP client in memory and are never written to disk.                      |
+| **One file, on your machine** | The only file written is your OAuth token at `~/.config/withings-mcp/tokens.json`, mode `600`. Delete it to sign out. |
+| **Two hosts only**            | It talks to `account.withings.com` (sign-in) and `wbsapi.withings.net` (data). Nothing else.                          |
+| **Read-only**                 | Every tool only reads. Nothing in your Withings account is changed.                                                   |
+| **Two runtime dependencies**  | `@modelcontextprotocol/sdk` and `zod`. Installs with `npm ci --ignore-scripts`.                                       |
 
 These are enforced, not just promised: [`test/withings.test.ts`](test/withings.test.ts) fails if the
 source contains any other host, any logging call in the server, any file write other than the token
@@ -27,13 +27,13 @@ conversation history) is up to that client, not this server.
 
 ## Tools
 
-| Tool                | Returns                                                                                                                                                                      |
-| ------------------- | ---------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `get_body_measures` | One row per weigh-in: weight, fat %, fat mass, fat-free mass, muscle, hydration, bone, visceral fat, BMR, metabolic age, pulse wave velocity, vascular age. Values scaled.   |
-| `get_activity`      | Daily steps, distance, calories, active minutes by intensity, heart-rate zones.                                                                                              |
-| `get_sleep_summary` | Nightly sleep stages, score, efficiency, wake-ups, heart rate, HRV, breathing rate.                                                                                          |
-| `get_workouts`      | Workouts from Withings devices or synced apps.                                                                                                                               |
-| `get_devices`       | Linked devices, battery and last sync.                                                                                                                                       |
+| Tool                | Returns                                                                                                                                                                    |
+| ------------------- | -------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| `get_body_measures` | One row per weigh-in: weight, fat %, fat mass, fat-free mass, muscle, hydration, bone, visceral fat, BMR, metabolic age, pulse wave velocity, vascular age. Values scaled. |
+| `get_activity`      | Daily steps, distance, calories, active minutes by intensity, heart-rate zones.                                                                                            |
+| `get_sleep_summary` | Nightly sleep stages, score, efficiency, wake-ups, heart rate, HRV, breathing rate.                                                                                        |
+| `get_workouts`      | Workouts from Withings devices or synced apps.                                                                                                                             |
+| `get_devices`       | Linked devices, battery and last sync.                                                                                                                                     |
 
 Dates are `YYYY-MM-DD`. Long ranges are paged automatically.
 
@@ -90,8 +90,7 @@ the refresh call requires it. Set `WITHINGS_TOKEN_FILE` to keep the token elsewh
 ## Develop
 
 ```bash
-npm test           # unit tests and the guarantees check
-npm run typecheck
+npm run check      # oxfmt, oxlint, tsrs typecheck, vitest (incl. the guarantees test)
 ```
 
 ## Credits

@@ -3,15 +3,21 @@
   "version": "0.1.0",
   "description": "Local MCP server for your own Withings data. No analytics, no logs, no hosted backend.",
   "license": "MIT",
+  "bin": {
+    "withings-mcp": "src/index.ts"
+  },
+  "files": [
+    "src"
+  ],
   "type": "module",
-  "bin": { "withings-mcp": "src/index.ts" },
-  "files": ["src"],
-  "engines": { "node": ">=24" },
   "scripts": {
     "start": "node src/index.ts",
     "auth": "node src/auth.ts",
-    "test": "node --test test/*.test.ts",
-    "typecheck": "tsc --noEmit"
+    "test": "vitest run",
+    "typecheck": "tsrs --noEmit",
+    "lint": "oxlint --deny-warnings src test",
+    "format": "oxfmt",
+    "check": "oxfmt --check && npm run lint && npm run typecheck && npm test"
   },
   "dependencies": {
     "@modelcontextprotocol/sdk": "^1.32.3",
@@ -19,6 +25,12 @@
   },
   "devDependencies": {
     "@types/node": "^24.0.0",
-    "typescript": "^5.9.3"
+    "oxfmt": "^0.83.0",
+    "oxlint": "^1.98.0",
+    "tsrs": "^7.1.0",
+    "vitest": "^5.1.2"
+  },
+  "engines": {
+    "node": ">=24"
   }
 }

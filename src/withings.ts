@@ -53,7 +53,9 @@ async function post(path: string, body: Record<string, string>, token?: string) 
   });
   const data = (await res.json()) as { status: number; body: any; error?: string };
   if (data.status !== 0) {
-    const err = new Error(`Withings ${path} status ${data.status}${data.error ? `: ${data.error}` : ""}`);
+    const err = new Error(
+      `Withings ${path} status ${data.status}${data.error ? `: ${data.error}` : ""}`,
+    );
     (err as any).status = data.status;
     throw err;
   }
@@ -61,7 +63,9 @@ async function post(path: string, body: Record<string, string>, token?: string) 
 }
 
 /** Exchange an authorization code or a refresh token for new tokens. */
-export async function requestToken(grant: { code: string } | { refresh_token: string }): Promise<Tokens> {
+export async function requestToken(
+  grant: { code: string } | { refresh_token: string },
+): Promise<Tokens> {
   const { clientId, clientSecret, redirectUri } = config();
   const body = await post("/v2/oauth2", {
     action: "requesttoken",
@@ -91,7 +95,11 @@ function refresh(old: Tokens): Promise<Tokens> {
 const INVALID_TOKEN = 401;
 
 /** Authenticated call; follows `more`/`offset` pagination and merges `listKey` arrays. */
-export async function call(path: string, params: Record<string, string>, listKey?: string): Promise<any> {
+export async function call(
+  path: string,
+  params: Record<string, string>,
+  listKey?: string,
+): Promise<any> {
   let tokens = await loadTokens();
   if (tokens.expires_at - Date.now() < 5 * 60_000) tokens = await refresh(tokens);
 
@@ -155,5 +163,5 @@ export function flattenMeasures(groups: any[]): Record<string, string | number>[
       }
       return row;
     })
-    .sort((a, b) => String(a.time).localeCompare(String(b.time)));
+    .toSorted((a, b) => String(a.time).localeCompare(String(b.time)));
 }

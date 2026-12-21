@@ -11,7 +11,9 @@ const range = {
   end_date: z.string().describe("YYYY-MM-DD, inclusive"),
 };
 const ro = { readOnlyHint: true, openWorldHint: true };
-const json = (data: unknown) => ({ content: [{ type: "text" as const, text: JSON.stringify(data) }] });
+const json = (data: unknown) => ({
+  content: [{ type: "text" as const, text: JSON.stringify(data) }],
+});
 
 server.registerTool(
   "get_body_measures",
@@ -43,17 +45,34 @@ server.registerTool(
   },
 );
 
-const daily = (name: string, description: string, path: string, action: string, listKey: string, fields?: string) =>
-  server.registerTool(name, { description, inputSchema: range, annotations: ro }, async ({ start_date, end_date }) => {
-    toUnix(start_date), toUnix(end_date); // validate format
-    return json(
-      await call(
-        path,
-        { action, startdateymd: start_date, enddateymd: end_date, ...(fields ? { data_fields: fields } : {}) },
-        listKey,
-      ),
-    );
-  });
+const daily = (
+  name: string,
+  description: string,
+  path: string,
+  action: string,
+  listKey: string,
+  fields?: string,
+) =>
+  server.registerTool(
+    name,
+    { description, inputSchema: range, annotations: ro },
+    async ({ start_date, end_date }) => {
+      toUnix(start_date); // throws on a bad date format
+      toUnix(end_date);
+      return json(
+        await call(
+          path,
+          {
+            action,
+            startdateymd: start_date,
+            enddateymd: end_date,
+            ...(fields ? { data_fields: fields } : {}),
+          },
+          listKey,
+        ),
+      );
+    },
+  );
 
 daily(
   "get_activity",
@@ -71,7 +90,13 @@ daily(
   "series",
   "total_sleep_time,total_timeinbed,sleep_efficiency,sleep_latency,deepsleepduration,lightsleepduration,remsleepduration,wakeupcount,wakeupduration,sleep_score,hr_average,hr_min,rr_average,rmssd_average",
 );
-daily("get_workouts", "Workouts recorded by Withings devices or synced apps.", "/v2/measure", "getworkouts", "series");
+daily(
+  "get_workouts",
+  "Workouts recorded by Withings devices or synced apps.",
+  "/v2/measure",
+  "getworkouts",
+  "series",
+);
 
 server.registerTool(
   "get_devices",
