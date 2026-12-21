@@ -111,3 +111,11 @@ MIT
 `docs/` is a static page served by GitHub Pages at <https://withings.wellness.ofriperetz.dev>. Use it
 as your app's callback URL, or any https URL you own. It makes no network requests and loads nothing
 from other sites: it only shows the address Withings sent you back to, with a copy button.
+
+## One-command setup (macOS)
+
+```bash
+npm run setup
+```
+
+Stores the client ID and secret in the macOS Keychain (prompted, never on the command line), signs in once, and registers the server with Claude Code, which reads the Keychain at start. Run it once per Mac. Set `WITHINGS_REDIRECT_URI` first to use your own callback URL.
