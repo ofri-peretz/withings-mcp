@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta name="robots" content="noindex">
+<title>withings-mcp sign-in</title>
+<style>
+body{font:16px/1.5 system-ui,sans-serif;max-width:40rem;margin:3rem auto;padding:0 1rem}
+code{display:block;word-break:break-all;background:#f3f3f3;padding:.75rem;border-radius:6px}
+button{margin-top:1rem;padding:.5rem 1rem;font:inherit}
+</style>
+</head>
+<body>
+<h1>withings-mcp</h1>
+<p id="msg">This page does nothing on its own. It is the sign-in return address for <a href="https://github.com/ofri-peretz/withings-mcp">withings-mcp</a>.</p>
+<div id="done" hidden>
+<p>Signed in. Copy this address and paste it into the terminal where <code style="display:inline;padding:0 .25rem">npm run auth</code> is waiting:</p>
+<code id="url"></code>
+<button id="copy" type="button">Copy</button>
+<p>The code inside expires in about 30 seconds and only works with your own client secret. Nothing is stored or sent anywhere by this page.</p>
+</div>
+<script>
+// ponytail: static page, no network calls; it only shows the URL Withings sent you back with.
+if (new URLSearchParams(location.search).has("code")) {
+  document.getElementById("msg").hidden = true;
+  document.getElementById("done").hidden = false;
+  document.getElementById("url").textContent = location.href;
+  document.getElementById("copy").onclick = () => navigator.clipboard.writeText(location.href);
+}
+</script>
+</body>
+</html>

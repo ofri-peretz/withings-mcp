@@ -52,7 +52,7 @@ Requires Node.js 24 or newer. It runs the TypeScript source directly; there is n
    ```bash
    git clone https://github.com/ofri-peretz/withings-mcp && cd withings-mcp
    npm ci --ignore-scripts
-   export WITHINGS_CLIENT_ID=... WITHINGS_CLIENT_SECRET=... WITHINGS_REDIRECT_URI=https://...
+   export WITHINGS_CLIENT_ID=... WITHINGS_CLIENT_SECRET=... WITHINGS_REDIRECT_URI=https://withings.wellness.ofriperetz.dev
    npm run auth
    ```
 
@@ -62,7 +62,7 @@ Requires Node.js 24 or newer. It runs the TypeScript source directly; there is n
 
    ```bash
    claude mcp add withings \
-     -e WITHINGS_CLIENT_ID=... -e WITHINGS_CLIENT_SECRET=... -e WITHINGS_REDIRECT_URI=https://... \
+     -e WITHINGS_CLIENT_ID=... -e WITHINGS_CLIENT_SECRET=... -e WITHINGS_REDIRECT_URI=https://withings.wellness.ofriperetz.dev \
      -- node /absolute/path/to/withings-mcp/src/index.ts
    ```
 
@@ -105,3 +105,9 @@ hosted, multi-user server. This version keeps its Withings API mapping and remov
 ## License
 
 MIT
+
+## Callback page
+
+`docs/` is a static page served by GitHub Pages at <https://withings.wellness.ofriperetz.dev>. Use it
+as your app's callback URL, or any https URL you own. It makes no network requests and loads nothing
+from other sites: it only shows the address Withings sent you back to, with a copy button.
