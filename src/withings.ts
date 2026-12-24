@@ -83,12 +83,17 @@ export async function requestToken(
   };
 }
 
-// Withings rotates refresh tokens, so parallel tool calls must share one refresh.
+// Withings rotates refresh tokens, so parallel tool calls must share one refresh, and a call
+// whose token was already replaced (here or by another process) must use the saved one.
 let refreshing: Promise<Tokens> | undefined;
 function refresh(old: Tokens): Promise<Tokens> {
-  refreshing ??= requestToken({ refresh_token: old.refresh_token })
-    .then(async (t) => (await saveTokens(t), t))
-    .finally(() => (refreshing = undefined));
+  refreshing ??= (async () => {
+    const saved = await loadTokens();
+    if (saved.access_token !== old.access_token) return saved;
+    const fresh = await requestToken({ refresh_token: saved.refresh_token });
+    await saveTokens(fresh);
+    return fresh;
+  })().finally(() => (refreshing = undefined));
   return refreshing;
 }
 
