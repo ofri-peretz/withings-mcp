@@ -53,15 +53,18 @@
     </div>
     <script>
       // ponytail: static page, no network calls. It shows the URL Withings sent you back with, and
-      // hands it to one of two fixed places on your own device, named by how the state starts. "away.<name>."
-      // is your own computer behind a temporary localhost.run tunnel, for pressing Allow on your phone.
-      // The code is useless there without your client secret.
+      // hands it to one of three fixed places, named by how the state starts: this computer, the owner's
+      // app, or the owner's server, for pressing Allow on a phone. The server only accepts states signed
+      // with the owner's client secret, and the code is useless without it.
       const query = new URLSearchParams(location.search);
-      const next = { "local.": "http://127.0.0.1:8765/", "app.": "aicoach://withings" };
+      const next = {
+        "local.": "http://127.0.0.1:8765/",
+        "app.": "aicoach://withings",
+        "away.": "https://ai-coach-server-fawn.vercel.app/withings/away",
+      };
       if (query.has("code")) {
         const state = query.get("state") ?? "";
-        const away = state.match(/^away\.([a-z0-9-]+)\./)?.[1];
-        const to = away ? `https://${away}.app.lhr.life/` : next[state.match(/^[a-z]+\./)?.[0]];
+        const to = next[state.match(/^[a-z]+\./)?.[0]];
         if (to) location.replace(to + location.search);
         document.getElementById("msg").hidden = true;
         document.getElementById("done").hidden = false;

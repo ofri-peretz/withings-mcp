@@ -112,8 +112,8 @@ MIT
 `docs/` is a static page served by GitHub Pages at <https://withings.wellness.ofriperetz.dev>. Use it
 as your app's callback URL, or any https URL you own. It makes no network requests and loads nothing
 from other sites. It shows the address Withings sent you back to, with a copy button, and hands it on
-to the sign-in that started it: this server on your computer, your own app, or your computer through a
-temporary localhost.run tunnel (`WITHINGS_TUNNEL`). The code is useless without your client secret.
+to the sign-in that started it: this server on your computer, or the page owner's own app or server. The
+code is useless without your client secret.
 
 ## One-command setup (macOS)
 
