@@ -7,9 +7,7 @@ import { createInterface } from "node:readline/promises";
 import { AUTHORIZE_URL, SCOPES, TOKEN_FILE, config, requestToken, saveTokens } from "./withings.ts";
 
 const { clientId, redirectUri } = config();
-// WITHINGS_TUNNEL is the name localhost.run gave your tunnel, to press Allow on another device.
-const tunnel = process.env.WITHINGS_TUNNEL;
-const state = `${tunnel ? `away.${tunnel}` : "local"}.${randomUUID()}`;
+const state = `local.${randomUUID()}`;
 const url = new URL(AUTHORIZE_URL);
 url.search = new URLSearchParams({
   response_type: "code",
@@ -20,7 +18,7 @@ url.search = new URLSearchParams({
 }).toString();
 
 console.log(`1. Allow access in your browser (opening it now):\n\n${url}\n`);
-if (process.platform === "darwin" && !tunnel) execFile("open", [url.href]);
+if (process.platform === "darwin") execFile("open", [url.href]);
 console.log(
   "2. Press Allow. If your browser does not finish by itself, paste the address it lands on.",
 );
