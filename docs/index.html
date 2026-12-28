@@ -54,16 +54,14 @@
     <script>
       // ponytail: static page, no network calls. It shows the URL Withings sent you back with, and
       // hands it to one of two fixed places on your own device, named by how the state starts. "away.<name>."
-      // is your own computer behind a temporary Cloudflare tunnel, for pressing Allow on your phone.
+      // is your own computer behind a temporary localhost.run tunnel, for pressing Allow on your phone.
       // The code is useless there without your client secret.
       const query = new URLSearchParams(location.search);
       const next = { "local.": "http://127.0.0.1:8765/", "app.": "aicoach://withings" };
       if (query.has("code")) {
         const state = query.get("state") ?? "";
         const away = state.match(/^away\.([a-z0-9-]+)\./)?.[1];
-        const to = away
-          ? `https://${away}.trycloudflare.com/`
-          : next[state.match(/^[a-z]+\./)?.[0]];
+        const to = away ? `https://${away}.app.lhr.life/` : next[state.match(/^[a-z]+\./)?.[0]];
         if (to) location.replace(to + location.search);
         document.getElementById("msg").hidden = true;
         document.getElementById("done").hidden = false;

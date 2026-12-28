@@ -7,7 +7,7 @@ import { createInterface } from "node:readline/promises";
 import { AUTHORIZE_URL, SCOPES, TOKEN_FILE, config, requestToken, saveTokens } from "./withings.ts";
 
 const { clientId, redirectUri } = config();
-// WITHINGS_TUNNEL is the name in https://<name>.trycloudflare.com, to press Allow on another device.
+// WITHINGS_TUNNEL is the name localhost.run gave your tunnel, to press Allow on another device.
 const tunnel = process.env.WITHINGS_TUNNEL;
 const state = `${tunnel ? `away.${tunnel}` : "local"}.${randomUUID()}`;
 const url = new URL(AUTHORIZE_URL);
