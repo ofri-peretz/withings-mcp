@@ -26,7 +26,7 @@ console.log(
 const stop = new AbortController();
 const returned = new Promise<URL>((resolve, reject) => {
   const server = createServer((req, res) => {
-    const back = new URL(req.url ?? "/", "http://127.0.0.1");
+    const back = new URL(req.url ?? "/", redirectUri);
     const ours = back.searchParams.get("state") === state && back.searchParams.has("code");
     res.writeHead(ours ? 200 : 404, { "content-type": "text/plain", connection: "close" });
     res.end(ours ? "Connected. You can close this tab." : "Nothing here.");
