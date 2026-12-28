@@ -56,7 +56,8 @@ Requires Node.js 24 or newer. It runs the TypeScript source directly; there is n
    npm run auth
    ```
 
-   Open the printed link, allow access, then paste the URL your browser landed on.
+   Allow access on the page that opens; the terminal finishes by itself. If it doesn't, or you use your own
+   redirect URI, paste the URL your browser landed on.
 
 3. **Add it to your MCP client.** Claude Code:
 
